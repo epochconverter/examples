@@ -4,15 +4,19 @@
 
 use strict;
 use warnings;
-use Time::Local qw(timelocal);
+use Time::Local qw(timelocal_modern);
 use Date::Parse qw(str2time);
 
 
 my $epoch = time; # epoch in seconds
 
-my @normaldate = showDateString($epoch);
-print "It is now: ".$epoch." this converts to: ".outputDateString(@normaldate)."\n";
+print "$epoch\n";
+print outputDateString(showDateString(1800000000))."\n";
 
+my @normaldate = showDateString($epoch);
+print "Current local time: ".outputDateString(@normaldate)."\n";
+# February 29 has no equivalent ten years later. Use February 28.
+$normaldate[3] = 28 if $normaldate[4] == 1 && $normaldate[3] == 29;
 $normaldate[5] += 10; # add 10 years
 print "In 10 years the epoch will be: ".convertToEpoch(@normaldate)."\n";
 
@@ -37,7 +41,8 @@ sub outputDateString {
 
 sub convertToEpoch {
   my @datestring = @_;
-  return timelocal(@datestring); # replace timelocal with 'timegm' for GMT/UTC
+  $datestring[5] += 1900; # timelocal_modern expects the full year
+  return timelocal_modern(@datestring);
 }
 
 
@@ -59,5 +64,6 @@ print  $dt->strftime("%s")."\n";
 
 =end comment
 
+=cut
 
 1;

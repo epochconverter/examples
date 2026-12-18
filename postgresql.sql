@@ -1,0 +1,2 @@
+SELECT EXTRACT(EPOCH FROM now()) AS epoch_seconds;
+SELECT TO_TIMESTAMP(1800000000) AS sample_date;
